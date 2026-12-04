@@ -1,12 +1,49 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AN LINH — BÓNG NGƯỜI TẦNG 13</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e0d">
+  <title>Tầng 13 · Minh Hôn</title>
+  <link rel="stylesheet" href="game/style.css">
+  <script src="game/data.js" defer></script>
+  <script src="game/play.js" defer></script>
+</head>
+<body>
+  <main id="game" aria-label="Tầng 13 · Minh Hôn">
+    <section id="menu" class="menu">
+      <div class="menu-content">
+        <h1><img src="game/art/logo.png" alt="Tầng 13"><span>Minh Hôn</span></h1>
+        <div id="menu-actions"></div>
+        <p>Khám phá bằng chuột hoặc chạm.</p>
+      </div>
+    </section>
+    <section id="exploration" hidden>
+      <div class="scene-viewport">
+        <div id="stage" class="stage">
+          <img id="background" alt="">
+          <div id="zones" class="zones" aria-label="Vùng tương tác"></div>
+        </div>
+      </div>
+      <header class="hud-top">
+        <button id="back" type="button">‹ Quay lại</button>
+        <div class="location"><small id="area"></small><h1 id="scene-title"></h1></div>
+        <button id="folder" type="button" aria-label="Hồ sơ"><img src="game/art/folder.png" width="21" height="16" alt=""> Hồ sơ <span id="count" class="count" aria-hidden="true"></span></button>
+      </header>
+      <p id="status" class="toast" role="status" hidden></p>
+      <footer class="hud-bottom">
+        <p id="objective" class="objective"></p>
+        <div class="hud-actions">
+          <button id="map" type="button">Bản đồ</button>
+          <button id="markers" type="button" aria-pressed="false">Hiện nhãn</button>
+          <button id="audio" type="button" aria-pressed="false">Âm thanh: tắt</button>
+          <button id="menu-button" type="button">Menu</button>
+        </div>
+      </footer>
+    </section>
+    <dialog id="overlay" aria-labelledby="modal-title">
+      <div id="modal"></div>
+    </dialog>
+  </main>
+</body>
 </html>
